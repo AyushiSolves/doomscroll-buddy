@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Doomscroll Buddy",
+  "version": "1.0.0",
+  "description": "Lets the Doomscroll Buddy desktop creature close Instagram tabs.",
+  "permissions": ["tabs"],
+  "host_permissions": ["http://127.0.0.1:47821/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "doomscroll-buddy",
+  "version": "1.0.0",
+  "description": "A tiny orange creature that closes your Instagram tabs.",
+  "main": "app/main.js",
+  "scripts": {
+    "prestart": "node tools/ensure-electron.js",
+    "start": "electron .",
+    "simulate": "node tools/simulate.js",
+    "test": "node --test tests/server.test.js tests/extension.test.js"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "license": "MIT"
+}

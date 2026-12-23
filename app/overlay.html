@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'" />
+  <link rel="stylesheet" href="overlay.css" />
+</head>
+<body>
+  <div id="buddy">
+    <div id="flip">
+      <div id="bounce">
+        <svg viewBox="0 0 100 100" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="97" rx="27" ry="3.5" fill="rgba(0,0,0,.18)" />
+
+          <!-- feet -->
+          <ellipse class="foot foot-l" cx="36" cy="90" rx="11" ry="6.5" fill="#E8590C" />
+          <ellipse class="foot foot-r" cx="64" cy="90" rx="11" ry="6.5" fill="#E8590C" />
+
+          <!-- arms -->
+          <ellipse class="arm arm-l" cx="12" cy="60" rx="7" ry="10" fill="#FF8A1F" />
+          <ellipse class="arm arm-r" cx="88" cy="60" rx="7" ry="10" fill="#FF8A1F" />
+
+          <!-- head tuft -->
+          <path d="M42 24 Q40 10 48 8 Q47 16 52 20 Q56 10 64 12 Q58 18 58 26 Z" fill="#E8590C" />
+
+          <!-- body -->
+          <ellipse cx="50" cy="56" rx="39" ry="34" fill="#FF8A1F" />
+          <ellipse cx="50" cy="68" rx="24" ry="17" fill="#FFB566" />
+          <ellipse cx="33" cy="36" rx="9" ry="5" fill="#FFC285" opacity=".7" transform="rotate(-25 33 36)" />
+
+          <g id="face" transform="translate(3 0)">
+            <!-- cheeks -->
+            <circle cx="26" cy="62" r="5.5" fill="#FF5C5C" opacity=".45" />
+            <circle cx="74" cy="62" r="5.5" fill="#FF5C5C" opacity=".45" />
+
+            <!-- normal eyes -->
+            <g class="eyes">
+              <ellipse cx="37" cy="52" rx="5.5" ry="7.5" fill="#3B1D0A" />
+              <ellipse cx="63" cy="52" rx="5.5" ry="7.5" fill="#3B1D0A" />
+              <circle cx="39" cy="49" r="2" fill="#fff" />
+              <circle cx="65" cy="49" r="2" fill="#fff" />
+            </g>
+
+            <!-- happy eyes (^ ^) -->
+            <g class="eyes-happy" fill="none" stroke="#3B1D0A" stroke-width="3.5" stroke-linecap="round">
+              <path d="M30 54 Q37 44 44 54" />
+              <path d="M56 54 Q63 44 70 54" />
+            </g>
+
+            <!-- determined brows -->
+            <g class="brows" stroke="#3B1D0A" stroke-width="3" stroke-linecap="round">
+              <path d="M30 40 L43 44" />
+              <path d="M70 40 L57 44" />
+            </g>
+
+            <!-- mouths -->
+            <path class="mouth" d="M44 64 Q50 70 56 64" fill="none" stroke="#3B1D0A" stroke-width="2.8" stroke-linecap="round" />
+            <path class="mouth-happy" d="M42 62 Q50 76 58 62 Z" fill="#7A2E0E" stroke="#3B1D0A" stroke-width="2.4" stroke-linejoin="round" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script src="overlay.js"></script>
+</body>
+</html>

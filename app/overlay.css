@@ -1,0 +1,75 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+
+#buddy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  will-change: transform;
+  transform: translate3d(-200px, 0, 0); /* off-screen until a job starts */
+}
+#flip { width: 64px; height: 64px; }
+#flip.left { transform: scaleX(-1); }
+#bounce { width: 64px; height: 64px; transform-origin: 50% 100%; }
+svg { display: block; overflow: visible; }
+
+.arm, .foot, .eyes, .eyes-happy, .brows, .mouth, .mouth-happy {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.arm { transform-origin: 50% 15%; }
+
+/* default face */
+.eyes-happy, .mouth-happy, .brows { display: none; }
+.eyes { animation: blink 3.2s infinite; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+
+/* ---------- walking ---------- */
+.walking .brows { display: block; }
+.walking #bounce { animation: bob .32s ease-in-out infinite; }
+.walking .foot-l { animation: step .32s ease-in-out infinite; }
+.walking .foot-r { animation: step .32s ease-in-out infinite .16s; }
+.walking .arm-l { animation: swing .32s ease-in-out infinite; }
+.walking .arm-r { animation: swing .32s ease-in-out infinite .16s; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) scale(1.03, .97); }
+  50% { transform: translateY(-5px) scale(.98, 1.03); }
+}
+@keyframes step {
+  0%, 100% { transform: translate(-4px, 0); }
+  50% { transform: translate(4px, -6px); }
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+/* ---------- pounce on the tab (slam lands at ~72% of .7s) ---------- */
+.pounce .brows { display: block; }
+.pounce #bounce { animation: pounce .7s ease-in-out both; }
+.pounce .arm-l, .pounce .arm-r { animation: raise .7s ease-in-out both; }
+.pounce .arm-r { animation-name: raise-r; }
+@keyframes pounce {
+  0%   { transform: translateY(0) scale(1, 1); }
+  22%  { transform: translateY(0) scale(1.12, .82); }
+  50%  { transform: translateY(-28px) scale(.92, 1.1); }
+  72%  { transform: translateY(0) scale(1.2, .78); }
+  86%  { transform: translateY(0) scale(.97, 1.04); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes raise   { 0%, 20% { transform: rotate(0); } 50% { transform: rotate(150deg); } 72%, 100% { transform: rotate(10deg); } }
+@keyframes raise-r { 0%, 20% { transform: rotate(0); } 50% { transform: rotate(-150deg); } 72%, 100% { transform: rotate(-10deg); } }
+
+/* ---------- happy after the slam ---------- */
+.happy .eyes, .happy .brows, .happy .mouth { display: none; }
+.happy .eyes-happy, .happy .mouth-happy { display: block; }
+.happy .eyes { animation: none; }
